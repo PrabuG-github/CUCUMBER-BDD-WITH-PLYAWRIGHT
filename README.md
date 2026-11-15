@@ -154,6 +154,47 @@ npm run clean
 
 ---
 
+## 🐳 Running with Docker
+
+You can build and execute the entire test suite inside an isolated Docker container without needing local browser or toolchain configurations.
+
+### 1. Build the Docker Image
+```bash
+docker build -t playwright-cucumber-bdd .
+```
+
+### 2. Run Tests in Docker
+Map the local `reports/` and `logs/` folders so you can inspect reports generated inside the container:
+
+```bash
+docker run --rm \
+  -v "${PWD}/reports:/app/reports" \
+  -v "${PWD}/logs:/app/logs" \
+  playwright-cucumber-bdd
+```
+
+### 3. Run Specific Scenarios via Docker
+```bash
+# Run Smoke tests
+docker run --rm -v "${PWD}/reports:/app/reports" playwright-cucumber-bdd npm run test:smoke
+
+# Run Amazon test case
+docker run --rm -v "${PWD}/reports:/app/reports" playwright-cucumber-bdd npm run test:amazon
+```
+
+### 4. Using Docker Compose
+Alternatively, run everything with one command via Docker Compose:
+
+```bash
+# Build and run default test suite
+docker compose up --build
+
+# Run a specific npm script
+docker compose run --rm e2e-tests npm run test:amazon
+```
+
+---
+
 ## 📊 Test Reports & Debugging
 
 After test execution, the reports are automatically generated under the `reports/` folder:

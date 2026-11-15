@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  e2e-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: playwright-cucumber-bdd
+    environment:
+      - CI=true
+      - BROWSER=${BROWSER:-chromium}
+      - HEADLESS=${HEADLESS:-true}
+      - BASE_URL=${BASE_URL:-https://www.saucedemo.com}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+    volumes:
+      # Mount reports and logs to the host machine to inspect HTML reports after run
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+    # Default command (can be overridden: docker compose run e2e-tests npm run test:smoke)
+    command: npm test
