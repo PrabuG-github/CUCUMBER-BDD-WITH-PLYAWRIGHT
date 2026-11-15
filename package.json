@@ -1,0 +1,45 @@
+{
+  "name": "playwright-cucumber-bdd-enterprise",
+  "version": "1.0.0",
+  "description": "Enterprise-grade Playwright Cucumber BDD TypeScript Test Automation Framework",
+  "main": "index.js",
+  "scripts": {
+    "clean": "rimraf reports test-results",
+    "test": "cross-env BROWSER=chromium HEADLESS=true npm run test:cucumber",
+    "test:cucumber": "cucumber-js --config cucumber.js",
+    "test:headed": "cross-env BROWSER=chromium HEADLESS=false npm run test:cucumber",
+    "test:firefox": "cross-env BROWSER=firefox HEADLESS=true npm run test:cucumber",
+    "test:webkit": "cross-env BROWSER=webkit HEADLESS=true npm run test:cucumber",
+    "test:smoke": "cross-env BROWSER=chromium HEADLESS=true cucumber-js --config cucumber.js --profile smoke",
+    "test:regression": "cross-env BROWSER=chromium HEADLESS=true cucumber-js --config cucumber.js --profile regression",
+    "test:parallel": "cross-env BROWSER=chromium HEADLESS=true cucumber-js --config cucumber.js --parallel 3",
+    "test:amazon": "cross-env BROWSER=chromium HEADLESS=true cucumber-js --config cucumber.js --tags @amazon",
+    "report:generate": "node src/utils/report-generator.js",
+    "posttest": "npm run report:generate"
+  },
+  "keywords": [
+    "playwright",
+    "cucumber",
+    "bdd",
+    "typescript",
+    "automation",
+    "enterprise",
+    "page-object-model"
+  ],
+  "author": "Enterprise QA Team",
+  "license": "ISC",
+  "dependencies": {
+    "@cucumber/cucumber": "^10.9.0",
+    "cross-env": "^7.0.3",
+    "dotenv": "^16.6.1",
+    "multiple-cucumber-html-reporter": "^3.6.2",
+    "playwright": "^1.48.0",
+    "rimraf": "^5.0.7",
+    "winston": "^3.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  }
+}

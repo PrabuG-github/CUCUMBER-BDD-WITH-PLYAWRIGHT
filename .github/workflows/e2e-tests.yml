@@ -1,0 +1,58 @@
+name: Playwright Cucumber BDD Enterprise Tests
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: 'Cucumber tags to execute (e.g. @smoke, @regression)'
+        required: false
+        default: '@smoke'
+
+jobs:
+  test:
+    name: Run E2E Test Suite
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers with OS dependencies
+        run: npx playwright install --with-deps chromium
+
+      - name: Run E2E Tests
+        run: |
+          if [ -n "${{ github.event.inputs.tags }}" ]; then
+            npx cross-env BROWSER=chromium HEADLESS=true npx cucumber-js --config cucumber.js --tags "${{ github.event.inputs.tags }}"
+          else
+            npm test
+          fi
+        continue-on-error: true
+
+      - name: Generate Rich HTML Report
+        run: npm run report:generate
+
+      - name: Upload Test Report & Artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-cucumber-test-results
+          path: |
+            reports/
+            logs/
+          retention-days: 14
+

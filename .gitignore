@@ -1,0 +1,23 @@
+# Node dependencies
+node_modules/
+package-lock.json
+
+# Environment variables
+.env.local
+
+# Test reports & artifacts
+reports/
+test-results/
+logs/
+*.log
+
+# Playwright binaries & cache
+.cache/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+
