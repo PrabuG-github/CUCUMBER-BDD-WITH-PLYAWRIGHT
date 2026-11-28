@@ -14,6 +14,7 @@ const common = {
   formatOptions: {
     snippetInterface: 'async-await'
   },
+  ...(process.env.TAGS ? { tags: process.env.TAGS } : {}),
   dryRun: false
 };
 
@@ -24,13 +25,12 @@ module.exports = {
   },
   smoke: {
     ...common,
-    tags: '@smoke',
+    tags: process.env.TAGS || '@smoke',
     parallel: 1
   },
   regression: {
     ...common,
-    tags: '@regression',
+    tags: process.env.TAGS || '@regression',
     parallel: 2
   }
 };
-

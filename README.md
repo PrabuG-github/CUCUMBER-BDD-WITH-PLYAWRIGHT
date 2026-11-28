@@ -131,7 +131,17 @@ npm run test:smoke
 
 # Run only Regression tests (@regression)
 npm run test:regression
+
+# Pass a tag expression at runtime (PowerShell)
+$env:TAGS='@amazon'
+npm test
+
+# Override the tag expression used by a profile
+$env:TAGS='@smoke or @regression'
+npm run test:regression
 ```
+
+The `TAGS` environment variable accepts any Cucumber tag expression. If it is unset, the default run executes all scenarios, while the smoke and regression profiles keep their respective default tags.
 
 ### Run on Specific Browsers
 ```bash
@@ -265,4 +275,3 @@ When('the user adds items to cart and proceeds to checkout', async function (thi
 3. **Auto-Waiting**: Leverages Playwright's native auto-waiting mechanisms before clicking, typing, or asserting.
 4. **Clean Scenario State**: Each scenario executes in an isolated browser context, avoiding state leakage between tests.
 5. **Traceability**: Every action is logged with `Winston` for immediate troubleshooting during test runs.
-
